@@ -27,54 +27,8 @@
             scroll-behavior: smooth;
         }
 
-        body.loading-active {
-            overflow: hidden;
-        }
-
-        /* Preloader */
-        #loader {
-            position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
-            background-color: #050505;
-            z-index: 9999;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            transition: opacity 0.8s ease-out, visibility 0.8s ease-out;
-        }
-        #loader.hidden {
-            opacity: 0;
-            visibility: hidden;
-        }
-        .loader-title {
-            font-size: 2.5rem;
-            font-weight: 800;
-            letter-spacing: 5px;
-            color: #fff;
-            margin-bottom: 2rem;
-        }
-        .progress-bar-container {
-            width: 300px;
-            height: 4px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 4px;
-            overflow: hidden;
-            margin-bottom: 1rem;
-        }
-        #loader-progress {
-            height: 100%;
-            width: 0%;
-            background: #a6ff00;
-            transition: width 0.1s linear;
-        }
-        #loader-text {
-            font-size: 1rem;
-            color: #aaa;
-            font-weight: 600;
-            letter-spacing: 2px;
-        }
         
+
         /* Fixed Background Animation Canvas */
         canvas {
             position: fixed;
@@ -374,16 +328,8 @@
         }
     </style>
 </head>
-<body class="loading-active">
+<body>
 
-    <!-- Preloader -->
-    <div id="loader">
-        <div class="loader-title">MONTELLA</div>
-        <div class="progress-bar-container">
-            <div id="loader-progress"></div>
-        </div>
-        <div id="loader-text">0%</div>
-    </div>
 
     <!-- Background Canvas Animation -->
     <canvas id="animation-canvas"></canvas>
@@ -557,32 +503,17 @@
         const images = [];
         let loadedCount = 0;
         
-        const loader = document.getElementById('loader');
-        const loaderProgress = document.getElementById('loader-progress');
-        const loaderText = document.getElementById('loader-text');
-        
         // Preload all frames
         for (let i = 1; i <= frameCount; i++) {
             const img = new Image();
             img.onload = () => {
                 loadedCount++;
-                const percent = Math.floor((loadedCount / frameCount) * 100);
-                loaderProgress.style.width = percent + "%";
-                loaderText.innerText = percent + "%";
                 
                 // Initialize canvas dimensions on first image load
                 if (loadedCount === 1 && images[0]) {
                     canvas.width = images[0].width;
                     canvas.height = images[0].height;
                     render(1);
-                }
-                
-                // When all frames are loaded, hide loader and enable scrolling
-                if (loadedCount === frameCount) {
-                    setTimeout(() => {
-                        loader.classList.add('hidden');
-                        document.body.classList.remove('loading-active'); // Enable scrolling
-                    }, 500); // Slight delay so the user sees 100%
                 }
             };
             img.src = currentFrame(i);
